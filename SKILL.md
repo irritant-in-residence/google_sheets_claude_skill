@@ -44,7 +44,7 @@ ls ~/.claude/skills/google-sheets/token.json 2>&1
 
 ## First-Time Setup
 
-Walk the user through setup starting from the first failing pre-flight check. Open each page in Safari via `osascript` and guide the user through one action at a time.
+Walk the user through setup starting from the first failing pre-flight check. Open each page in Safari with `open -a Safari "<url>"` (a new tab, no AppleScript, no permission prompt; never `osascript` or `front document`) and guide the user through one action at a time.
 
 **Setup conversation style:**
 - Give **one instruction at a time** — never dump all steps at once
@@ -53,6 +53,8 @@ Walk the user through setup starting from the first failing pre-flight check. Op
 - If something goes wrong, ask the user for a screenshot to diagnose
 
 ### Step 0: Install Python 3.13
+
+Ask the owner before installing anything (RULES.md › Ask Before Installing Software): name what is missing and why, then wait for a yes.
 
 If no python3 is found, or only a version below 3.10 is available (e.g., macOS system Python 3.9). Download and open the official macOS installer from python.org:
 
@@ -76,6 +78,8 @@ If `/usr/local/bin/python3` isn't found, check `/Library/Frameworks/Python.frame
 
 ### Step 1: Install Python dependencies
 
+Ask the owner first, naming these four packages and why the skill needs them (RULES.md › Ask Before Installing Software); install only on a yes:
+
 ```bash
 /usr/local/bin/python3 -m pip install google-api-python-client google-auth-oauthlib google-auth-httplib2 mcp
 ```
@@ -84,7 +88,7 @@ If `/usr/local/bin/python3` isn't found, check `/Library/Frameworks/Python.frame
 
 Open the project creation page:
 ```bash
-osascript -e 'tell application "Safari" to make new document with properties {URL:"https://console.cloud.google.com/projectcreate"}'
+open -a Safari "https://console.cloud.google.com/projectcreate"
 ```
 
 The user may need to sign in first. Tell them: "Sign in to Google if prompted, then let me know when you're on the New Project page."
@@ -95,14 +99,14 @@ Once on the form: "Type `Claude Sheets` in the Project name field. Leave Organiz
 
 Enable the Sheets API:
 ```bash
-osascript -e 'tell application "Safari" to set URL of front document to "https://console.cloud.google.com/apis/library/sheets.googleapis.com"'
+open -a Safari "https://console.cloud.google.com/apis/library/sheets.googleapis.com"
 ```
 
 "Click the blue **Enable** button. Let me know when done."
 
 Then enable the Drive API (needed to list available spreadsheets):
 ```bash
-osascript -e 'tell application "Safari" to set URL of front document to "https://console.cloud.google.com/apis/library/drive.googleapis.com"'
+open -a Safari "https://console.cloud.google.com/apis/library/drive.googleapis.com"
 ```
 
 "Click the blue **Enable** button. Let me know when done."
@@ -112,7 +116,7 @@ osascript -e 'tell application "Safari" to set URL of front document to "https:/
 #### 4a: Consent screen
 
 ```bash
-osascript -e 'tell application "Safari" to set URL of front document to "https://console.cloud.google.com/apis/credentials/consent"'
+open -a Safari "https://console.cloud.google.com/apis/credentials/consent"
 ```
 
 Walk through one at a time, waiting for confirmation between each:
