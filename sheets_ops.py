@@ -220,6 +220,30 @@ def cmd_info(args):
         print(f"  {title}  (id={sid}, {rows} rows x {cols} cols)")
 
 
+def cmd_create(args):
+    """Create a new spreadsheet, optionally seeded with rows."""
+    service = get_sheets_service()
+
+    meta = service.spreadsheets().create(
+        body={"properties": {"title": args.title}},
+        fields="spreadsheetId",
+    ).execute()
+    spreadsheet_id = meta["spreadsheetId"]
+
+    if args.json:
+        rows = json.loads(args.json)
+        service.spreadsheets().values().update(
+            spreadsheetId=spreadsheet_id,
+            range="A1",
+            valueInputOption="USER_ENTERED",
+            body={"values": rows},
+        ).execute()
+
+    print(f"Created: {args.title}")
+    print(f"ID: {spreadsheet_id}")
+    print(f"URL: https://docs.google.com/spreadsheets/d/{spreadsheet_id}/edit")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Google Sheets operations")
     parser.add_argument("--spreadsheet-id", help="Override spreadsheet ID")
@@ -258,6 +282,11 @@ def main():
     # info
     subparsers.add_parser("info", help="Show spreadsheet metadata")
 
+    # create
+    p_create = subparsers.add_parser("create", help="Create a new spreadsheet")
+    p_create.add_argument("--title", required=True, help="Spreadsheet title")
+    p_create.add_argument("--json", help="JSON array of arrays to seed from A1")
+
     args = parser.parse_args()
 
     commands = {
@@ -267,6 +296,7 @@ def main():
         "delete-rows": cmd_delete_rows,
         "delete-cols": cmd_delete_cols,
         "info": cmd_info,
+        "create": cmd_create,
     }
 
     commands[args.command](args)
