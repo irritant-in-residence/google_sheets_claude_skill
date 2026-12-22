@@ -2,7 +2,8 @@
 """
 sheets_ops.py — Google Sheets CRUD operations.
 
-CLI tool for reading, writing, appending, and deleting data in Google Sheets.
+CLI tool for reading, writing, appending, and deleting data in Google Sheets,
+and for creating new spreadsheets.
 
 Usage:
     python3 sheets_ops.py read [--range RANGE] [--json]
@@ -11,9 +12,14 @@ Usage:
     python3 sheets_ops.py delete-rows --start N --end N [--sheet NAME]
     python3 sheets_ops.py delete-cols --start N --end N [--sheet NAME]
     python3 sheets_ops.py info
+    python3 sheets_ops.py create --title TITLE [--json JSON]
 
-All commands accept --spreadsheet-id ID or use GOOGLE_SHEET_ID env var.
+All commands except create accept --spreadsheet-id ID or use GOOGLE_SHEET_ID env var.
 Default spreadsheet: 1ohdygd0jj9dT4tqfyo7-bI3HdXonk0SBxjISVOlQA-s
+
+create makes a new spreadsheet in the signed-in account's Drive and prints its
+title, ID and URL. --json seeds it from A1 and must be an array of arrays:
+    python3 sheets_ops.py create --title "Parts list" --json '[["Part", "Qty"], ["M3 bolt", "20"]]'
 """
 
 import argparse

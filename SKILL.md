@@ -1,11 +1,11 @@
 ---
 name: google-sheets
-description: Access and manage Google Sheets via the Sheets API. Use when reading, writing, appending, or deleting rows/columns in Google Sheets. Covers first-time Google API setup, OAuth, and all CRUD operations.
+description: Access and manage Google Sheets via the Sheets API. Use when reading, writing, appending, or deleting rows/columns in Google Sheets, or creating a new spreadsheet. Covers first-time Google API setup, OAuth, and all CRUD operations.
 ---
 
 # Google Sheets Skill
 
-Read, write, append, and delete data in Google Sheets via the Google Sheets API v4.
+Read, write, append, and delete data in Google Sheets, and create new spreadsheets, via the Google Sheets API v4.
 
 **On load:** Run the pre-flight checks below silently. If all pass, say only "Google Sheets skill ready." If any fail, tell the user what's missing and begin walking through setup starting from the first failing step.
 
@@ -214,6 +214,27 @@ Once installed, these tools are available as `mcp__google-sheets__<name>`:
 | `delete_cols` | Delete columns by 1-indexed column numbers (inclusive). |
 | `info` | Show spreadsheet metadata: title, URL, sheets and dimensions. |
 | `list_spreadsheets` | List all Google Sheets accessible to the account. Optional search query. |
+
+## Command-Line Script
+
+`sheets_ops.py` runs read, write, append, delete-rows, delete-cols and info from Bash, as the MCP tools do; its docstring gives each command's arguments. It also has `create`, which has no MCP tool:
+
+| Command | Description |
+|---------|-------------|
+| `create` | Create a new spreadsheet in the signed-in account's Drive. `--title` (required) names it; `--json` (optional) seeds it from `A1` and must be an array of arrays. Prints the title, the new spreadsheet's ID and its URL. |
+
+```bash
+/usr/local/bin/python3 ~/.claude/skills/google-sheets/sheets_ops.py create --title "Parts list" --json '[["Part", "Qty"], ["M3 bolt", "20"]]'
+```
+
+Output:
+```
+Created: Parts list
+ID: <spreadsheet id>
+URL: https://docs.google.com/spreadsheets/d/<spreadsheet id>/edit
+```
+
+To work in the new spreadsheet, pass the printed ID as `spreadsheet_id` to the MCP tools, or as `--spreadsheet-id` before the command name in `sheets_ops.py`.
 
 ## Key Concepts
 
